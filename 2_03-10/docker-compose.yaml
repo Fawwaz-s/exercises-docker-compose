@@ -12,10 +12,31 @@ services:
       dockerfile: backend/Dockerfile.backend
     environment:
       - REDIS_HOST=redis
+      - POSTGRES_HOST=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+
     depends_on:
       - redis
+      - db
     ports:
       - "8080:8080"
 
   redis:
     image: redis:alpine
+
+  db:
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      - POSTGRES_HOST=db      
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8084:8080
