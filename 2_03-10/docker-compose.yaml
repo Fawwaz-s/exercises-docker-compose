@@ -27,16 +27,20 @@ services:
     image: redis:alpine
 
   db:
-    image: postgres:latest
+    image: postgres:18.1-alpine
     restart: unless-stopped
     environment:
-      - POSTGRES_HOST=db      
+      - POSTGRES_HOST=db 
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=postgres
+      - POSTGRES_DATABASE=postgres
+    volumes:
+      - ./database:/var/lib/postgresql
 
   adminer:
     image: adminer
     restart: always
     ports:
-      - 8084:8080
+      - "8084:8080"
+    depends_on:
+      - db
