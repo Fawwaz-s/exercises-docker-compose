@@ -11,8 +11,8 @@ RUN apt-get update && apt-get install -y \
 
 
 
-ARG REACT_APP_BACKEND_URL=http://localhost:8080
-ENV REACT_APP_BACKEND_URL=http://localhost:8080
+ARG REACT_APP_BACKEND_URL=http://localhost:8000/api
+ENV REACT_APP_BACKEND_URL=http://localhost:8000/api
 
 COPY frontend .
 
